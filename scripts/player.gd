@@ -21,8 +21,14 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * SPEED
+		$AnimatedSprite2D.play("run")
+		if direction > 0:
+			$AnimatedSprite2D.flip_h = false  # Faces right
+		elif direction < 0:
+			$AnimatedSprite2D.flip_h = true   # Faces left
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		$AnimatedSprite2D.play("idle")
 
 	if is_on_floor():
 		velocity.x -= Global.platform_speed
