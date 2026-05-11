@@ -1,0 +1,34 @@
+[gd_scene format=3 uid="uid://dwy5eabtxuebc"]
+
+[ext_resource type="PackedScene" uid="uid://b64gndjm6lpwd" path="res://scenes/player.tscn" id="1_0wfyh"]
+[ext_resource type="Script" uid="uid://biiv5i7j2eq8l" path="res://scripts/platforms_spawner.gd" id="2_0wfyh"]
+[ext_resource type="PackedScene" uid="uid://cld2ee1i8qdhu" path="res://scenes/platform.tscn" id="3_sugp2"]
+
+[node name="main" type="Node2D" unique_id=627925416]
+
+[node name="player" parent="." unique_id=1937447003 instance=ExtResource("1_0wfyh")]
+
+[node name="platformsSpawner" type="Node" parent="." unique_id=724130626]
+script = ExtResource("2_0wfyh")
+platforms = Array[PackedScene]([ExtResource("3_sugp2")])
+
+[node name="Timer" type="Timer" parent="platformsSpawner" unique_id=1778310537]
+wait_time = 2.0
+autostart = true
+
+[node name="Marker2D" type="Marker2D" parent="platformsSpawner" unique_id=1010852750]
+position = Vector2(1500, 293)
+
+[node name="platform" parent="." unique_id=101743601 instance=ExtResource("3_sugp2")]
+position = Vector2(-8, 524)
+
+[node name="platform2" parent="." unique_id=1962958404 instance=ExtResource("3_sugp2")]
+position = Vector2(445, 451)
+
+[node name="platform3" parent="." unique_id=1209265555 instance=ExtResource("3_sugp2")]
+position = Vector2(911, 366)
+
+[node name="platform4" parent="." unique_id=1831303679 instance=ExtResource("3_sugp2")]
+position = Vector2(1341, 279)
+
+[connection signal="timeout" from="platformsSpawner/Timer" to="platformsSpawner" method="_on_timer_timeout"]

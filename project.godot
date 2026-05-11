@@ -15,8 +15,16 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="run little farmer"
+<<<<<<< Updated upstream
+=======
+run/main_scene="uid://b64gndjm6lpwd"
+>>>>>>> Stashed changes
 config/features=PackedStringArray("4.6", "GL Compatibility")
 config/icon="res://icon.svg"
+
+[autoload]
+
+Global="*uid://c4dd1vbyofbjj"
 
 [rendering]
 
